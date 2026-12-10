@@ -8,7 +8,7 @@ Thanks for helping. This guide explains how to run Ostiary locally and how to ru
 
 Postgres and Redis keep their data in named volumes (`postgres_data`, `redis_data`), so users, provider keys and queued usage survive a `docker compose down` and `up`. Use `docker compose down -v` to wipe them and start from scratch.
 
-The gateway reaches each provider at its base URL: `OPENAI_BASE_URL`, `ANTHROPIC_BASE_URL`, `GEMINI_BASE_URL` and `DEEPSEEK_BASE_URL`, which default to the real APIs. Point one at another server, such as a mock, to send that provider's models there.
+The gateway reaches each provider at its base URL: `OPENAI_BASE_URL`, `ANTHROPIC_BASE_URL`, `GEMINI_BASE_URL`, `DEEPSEEK_BASE_URL` and `GROQ_BASE_URL`, which default to the real APIs. Point one at another server, such as a mock, to send that provider's models there.
 
 ### Start the stack
 

@@ -40,7 +40,7 @@ func parseUsageFilter(r *http.Request) (usageFilter, string) {
 
 	filter.provider = r.URL.Query().Get("provider")
 	switch filter.provider {
-	case "", "anthropic", "openai", "deepseek", "gemini":
+	case "", "anthropic", "openai", "deepseek", "gemini", "groq":
 	default:
 		return usageFilter{}, "Invalid provider"
 	}

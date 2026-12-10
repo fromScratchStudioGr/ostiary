@@ -37,6 +37,7 @@ type Config struct {
 	AnthropicBaseURL            string
 	GeminiBaseURL               string
 	DeepSeekBaseURL             string
+	GroqBaseURL                 string
 	UsageWorkerConcurrency      int
 	UsageTaskMaxRetry           int
 	UsageDrainLimit             time.Duration
@@ -104,6 +105,7 @@ func Load() Config {
 		AnthropicBaseURL: getEnv("ANTHROPIC_BASE_URL", "https://api.anthropic.com"),
 		GeminiBaseURL:    getEnv("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta"),
 		DeepSeekBaseURL:  getEnv("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
+		GroqBaseURL:      getEnv("GROQ_BASE_URL", "https://api.groq.com/openai/v1"),
 		// How many usage tasks each gateway writes to Postgres at once. Each
 		// one holds a Postgres connection while it runs.
 		UsageWorkerConcurrency: getEnvInt("USAGE_WORKER_CONCURRENCY", 10),

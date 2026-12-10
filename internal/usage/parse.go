@@ -41,7 +41,7 @@ var (
 // provider's rules would record wrong costs.
 func formatFor(model providers.Model) (usageFormat, error) {
 	switch model.Provider {
-	case "openai":
+	case "openai", "groq":
 		return openAIFormat, nil
 	case "deepseek":
 		return deepSeekFormat, nil
@@ -94,6 +94,7 @@ func openAISchemaFormat(convert func(*OpenAIUsageInfo) *UsageInfo) usageFormat {
 // scanOpenAIStreamUsage scans a buffered SSE stream for the "usage"
 // object, which (when requested via stream_options.include_usage) only
 // arrives in the final "data: {...}" chunk before "data: [DONE]".
+// Groq repeats it across the last two chunks.
 func scanOpenAIStreamUsage(data []byte) *OpenAIUsageInfo {
 	var usage *OpenAIUsageInfo
 	for line := range bytes.SplitSeq(data, []byte("\n")) {
