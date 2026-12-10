@@ -18,6 +18,7 @@ import (
 	"github.com/fromScratchStudioGr/ostiary/internal/providers/anthropic"
 	"github.com/fromScratchStudioGr/ostiary/internal/providers/deepseek"
 	"github.com/fromScratchStudioGr/ostiary/internal/providers/gemini"
+	"github.com/fromScratchStudioGr/ostiary/internal/providers/groq"
 	"github.com/fromScratchStudioGr/ostiary/internal/providers/openai"
 	"github.com/fromScratchStudioGr/ostiary/internal/usage"
 
@@ -85,6 +86,7 @@ func bootstrap(cfg config.Config, withWorker bool) (http.Handler, func(), error)
 		"anthropic": {anthropic.AnthropicModels, cfg.AnthropicBaseURL},
 		"gemini":    {gemini.GeminiModels, cfg.GeminiBaseURL},
 		"deepseek":  {deepseek.DeepSeekModels, cfg.DeepSeekBaseURL},
+		"groq":      {groq.GroqModels, cfg.GroqBaseURL},
 	} {
 		if err := providers.RegisterCatalog(catalog.models, catalog.baseURL); err != nil {
 			return fail("could not register the "+provider+" models", err)
@@ -164,6 +166,8 @@ func bootstrap(cfg config.Config, withWorker bool) (http.Handler, func(), error)
 
 	chatHandler := chatCompletionHandler(db, redis, kms, asynqClient, providerTransport, cfg.UsageDrainLimit, cfg.UsageTaskMaxRetry)
 	mux.HandleFunc("POST /v1/chat/completions", chatHandler)
+	// Groq SDKs append this path to the configured base URL.
+	mux.HandleFunc("POST /openai/v1/chat/completions", chatHandler)
 	mux.HandleFunc("POST /v1/messages", chatHandler)
 	mux.HandleFunc("POST /v1/interactions", chatHandler)
 	// Where Google's own library sends interactions requests.

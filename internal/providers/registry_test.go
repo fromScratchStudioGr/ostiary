@@ -8,6 +8,7 @@ import (
 	"github.com/fromScratchStudioGr/ostiary/internal/providers/anthropic"
 	"github.com/fromScratchStudioGr/ostiary/internal/providers/deepseek"
 	"github.com/fromScratchStudioGr/ostiary/internal/providers/gemini"
+	"github.com/fromScratchStudioGr/ostiary/internal/providers/groq"
 	"github.com/fromScratchStudioGr/ostiary/internal/providers/openai"
 )
 
@@ -17,6 +18,7 @@ var catalogs = []struct {
 }{
 	{"anthropic", anthropic.AnthropicModels},
 	{"deepseek", deepseek.DeepSeekModels},
+	{"groq", groq.GroqModels},
 	{"gemini", gemini.GeminiModels},
 	{"openai", openai.OpenAIModels},
 }
@@ -42,7 +44,7 @@ func TestCatalogs(t *testing.T) {
 	}
 }
 
-var idPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9.-]*$`)
+var idPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9.-]*(/[a-z0-9][a-z0-9.-]*)*$`)
 
 func TestModelDefinitions(t *testing.T) {
 	endpoints := []providers.EndpointType{providers.OpenAIEndpoint, providers.AnthropicEndpoint, providers.InteractionsEndpoint}

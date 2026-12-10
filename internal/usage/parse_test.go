@@ -107,6 +107,12 @@ func TestParseStreamUsage(t *testing.T) {
 		wantErr bool
 	}{
 		{
+			name:   "groq uses OpenAI usage format",
+			model:  providers.Model{Provider: "groq", Endpoint: providers.OpenAIEndpoint},
+			stream: `data: {"choices":[],"usage":{"prompt_tokens":1261,"completion_tokens":1053,"prompt_tokens_details":{"cached_tokens":1024}}}` + "\n\ndata: [DONE]\n\n",
+			want:   &UsageInfo{CompletionTokens: 1053, PromptCacheHitTokens: 1024, PromptCacheMissTokens: 237, PriceMultiplier: 1},
+		},
+		{
 			name:   "openai-schema stream",
 			model:  providers.Model{Provider: "deepseek", Endpoint: providers.OpenAIEndpoint},
 			stream: "data: {\"choices\":[]}\n\ndata: {\"usage\":{\"prompt_tokens\":100,\"completion_tokens\":20,\"prompt_cache_hit_tokens\":70,\"prompt_cache_miss_tokens\":30}}\n\ndata: [DONE]\n\n",

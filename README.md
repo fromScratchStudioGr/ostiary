@@ -8,7 +8,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
 </p>
 
-**Ostiary** is a **fast, simple and secure gateway** between your applications and AI model providers such as OpenAI, Anthropic, Google Gemini and DeepSeek. Your applications talk to Ostiary with keys of their own. Ostiary **holds the real provider keys**, sends each request on, and **records what every request costs**.
+**Ostiary** is a **fast, simple and secure gateway** between your applications and AI model providers such as OpenAI, Anthropic, Google Gemini, DeepSeek and Groq. Your applications talk to Ostiary with keys of their own. Ostiary **holds the real provider keys**, sends each request on, and **records what every request costs**.
 
 It is an **LLM gateway and only that**. **You run it, you control it, you own it.**
 
@@ -49,17 +49,17 @@ The word ostiary comes from the Latin ostiarius, the doorkeeper who decided who 
 
 Measured on a basic virtual machine with 8 CPUs and 16 GB of RAM, under a steady load of **1,400 requests per second** for 30 minutes.
 
-| Measure | Result |
-|---|---|
-| Errors | **0** |
-| Data | 6.5 GB received, **140 GB sent back** |
-| Tokens | **1,241,811 output** and 727,246 input per second |
+| Measure | Result                                            |
+| ------- | ------------------------------------------------- |
+| Errors  | **0**                                             |
+| Data    | 6.5 GB received, **140 GB sent back**             |
+| Tokens  | **1,241,811 output** and 727,246 input per second |
 
 Time from receiving a request to sending it to the provider:
 
-| Median | Average | 95th percentile | 99th percentile |
-|---|---|---|---|
-| **411 µs** | 2 ms | 10 ms | 19 ms |
+| Median     | Average | 95th percentile | 99th percentile |
+| ---------- | ------- | --------------- | --------------- |
+| **411 µs** | 2 ms    | 10 ms           | 19 ms           |
 
 The [documentation](https://fromscratchstudiogr.github.io/ostiary-docs/) covers how these were measured, in more detail.
 
@@ -102,6 +102,8 @@ You need Docker.
    ```
 
 To use the official libraries instead, point them at Ostiary and give them your Ostiary key. The OpenAI library takes `http://localhost:8080/v1` as its base URL, and the Anthropic library takes `http://localhost:8080`.
+
+For the Groq SDK or LangChain's `ChatGroq`, set the base URL to `http://localhost:8080` and use your `ost_` key. The SDK appends `/openai/v1/chat/completions`, which Ostiary handles the same way as `/v1/chat/completions`.
 
 ## Documentation
 

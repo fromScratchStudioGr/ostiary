@@ -23,6 +23,7 @@ import (
 	"github.com/fromScratchStudioGr/ostiary/internal/providers/anthropic"
 	"github.com/fromScratchStudioGr/ostiary/internal/providers/deepseek"
 	"github.com/fromScratchStudioGr/ostiary/internal/providers/gemini"
+	"github.com/fromScratchStudioGr/ostiary/internal/providers/groq"
 	"github.com/fromScratchStudioGr/ostiary/internal/providers/openai"
 	"github.com/fromScratchStudioGr/ostiary/internal/testutil"
 )
@@ -109,6 +110,7 @@ func gatewayConfig(t *testing.T) config.Config {
 		AnthropicBaseURL:            "https://api.anthropic.com",
 		GeminiBaseURL:               "https://generativelanguage.googleapis.com/v1beta",
 		DeepSeekBaseURL:             "https://api.deepseek.com",
+		GroqBaseURL:                 "https://api.groq.com/openai/v1",
 		KMS:                         config.KMS{Provider: "local"},
 	}
 }
@@ -222,6 +224,7 @@ func TestBootstrapSetsProviderBaseURLs(t *testing.T) {
 	cfg.AnthropicBaseURL = "http://anthropic.test"
 	cfg.GeminiBaseURL = "http://gemini.test/v1beta"
 	cfg.DeepSeekBaseURL = "http://deepseek.test"
+	cfg.GroqBaseURL = "http://groq.test/openai/v1"
 
 	start(t, cfg)
 
@@ -234,6 +237,7 @@ func TestBootstrapSetsProviderBaseURLs(t *testing.T) {
 		{anthropic.AnthropicModels, cfg.AnthropicBaseURL},
 		{gemini.GeminiModels, cfg.GeminiBaseURL},
 		{deepseek.DeepSeekModels, cfg.DeepSeekBaseURL},
+		{groq.GroqModels, cfg.GroqBaseURL},
 	} {
 		for id := range catalog.models {
 			total++
