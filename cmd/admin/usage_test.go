@@ -159,7 +159,7 @@ func TestGetGeneralUsageHandler(t *testing.T) {
 
 	t.Run("accepts every provider the gateway serves", func(t *testing.T) {
 		p := newPanel(t)
-		for _, provider := range []string{"anthropic", "openai", "deepseek", "gemini"} {
+		for _, provider := range []string{"anthropic", "openai", "deepseek", "gemini", "groq"} {
 			if rec := get(t, p, "?provider="+provider); rec.Code != http.StatusOK {
 				t.Errorf("provider %s = %d, want 200: %s", provider, rec.Code, rec.Body.String())
 			}
